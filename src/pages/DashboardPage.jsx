@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import integracaoLogo from '../assets/integracao-logo.png';
 import {
   Area,
   AreaChart,
@@ -252,7 +253,18 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="relative">
+      {/* Subtle official Projeto Integração watermark (Dashboard only) */}
+      <div className="pointer-events-none fixed inset-0 top-16 lg:left-64 z-0 flex items-center justify-center overflow-hidden p-8">
+        <img
+          src={integracaoLogo}
+          alt=""
+          aria-hidden="true"
+          className="pi-watermark-img w-[min(78vw,700px)] max-w-none object-contain opacity-[0.055]"
+        />
+      </div>
+
+      <div className="relative z-10 space-y-5">
       {/* Row 1: 6 Horizontal KPI Cards with Vibrant Rounded Geometric Icon Tiles */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
         {kpis.map((kpi) => {
@@ -622,6 +634,7 @@ export default function DashboardPage() {
           )}
         </div>
       </section>
+      </div>
     </div>
   );
 }

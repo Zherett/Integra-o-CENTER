@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import integracaoLogo from '../assets/integracao-logo.png';
 import { BrandMark, Eye, EyeOff, Lock, ShieldCheck, User } from '../components/icons/GeoIcons';
 import { useApp } from '../context/useApp';
 
@@ -33,12 +34,22 @@ export default function LoginPage() {
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-600/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 right-10 h-80 w-80 rounded-full bg-indigo-600/15 blur-3xl" />
 
-      <div className="relative w-full max-w-md">
+      {/* Enlarged official Projeto Integração background watermark */}
+      <div className="pointer-events-none fixed inset-0 flex items-center justify-center overflow-hidden p-4 sm:p-8">
+        <img
+          src={integracaoLogo}
+          alt=""
+          aria-hidden="true"
+          className="pi-watermark-img w-[min(95vw,920px)] max-w-none object-contain opacity-[0.08]"
+        />
+      </div>
+
+      <div className="relative z-10 w-full max-w-md">
         <div className="geo-card rounded-3xl border border-slate-800 p-7 sm:p-8">
-          {/* Logo & Title */}
+          {/* Official Robot Logo & Title */}
           <div className="text-center">
             <div className="mx-auto mb-4 inline-flex rounded-2xl geo-brand-glow">
-              <BrandMark className="h-14 w-14" />
+              <BrandMark className="h-16 w-16" />
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-100">
               Projeto Integração

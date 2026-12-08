@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 /**
  * Geometric SVG Icon System — Projeto Integração
  * 100% pure geometric primitives (<rect>, <circle>, <polygon>, <line>, <polyline>, geometric <path>).
@@ -19,8 +21,12 @@ function Svg({ className = 'h-5 w-5', children, ...props }) {
   );
 }
 
-/** Brand geometric monogram for Projeto Integração (inspired by glowing violet geometric mark) */
+/** Official Projeto Integração Robot Face Mark (100% geometric SVG recreation of the project mascot) */
 export function BrandMark({ className = 'h-9 w-9', ...props }) {
+  const uid = useId().replace(/:/g, '');
+  const gradId = `pi-robot-grad-${uid}`;
+  const maskId = `pi-robot-mask-${uid}`;
+
   return (
     <svg
       viewBox="0 0 40 40"
@@ -31,22 +37,40 @@ export function BrandMark({ className = 'h-9 w-9', ...props }) {
       {...props}
     >
       <defs>
-        <linearGradient id="pi-brand-grad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#a78bfa" />
-          <stop offset="50%" stopColor="#7c3aed" />
+        <linearGradient id={gradId} x1="4" y1="3" x2="36" y2="37" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#9d6bff" />
+          <stop offset="52%" stopColor="#7c3aed" />
           <stop offset="100%" stopColor="#4f46e5" />
         </linearGradient>
-        <linearGradient id="pi-brand-highlight" x1="8" y1="6" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#ddd6fe" stopOpacity="0.85" />
-        </linearGradient>
+        <mask id={maskId}>
+          <rect x="0" y="0" width="40" height="40" fill="#ffffff" />
+          {/* Two iconic circular ring eyes (hollow outline, solid center — faithful to official logo) */}
+          <circle cx="16.3" cy="21.2" r="3.1" fill="none" stroke="#000000" strokeWidth="1.55" />
+          <circle cx="23.7" cy="21.2" r="3.1" fill="none" stroke="#000000" strokeWidth="1.55" />
+          {/* Crescent smile centered below eyes */}
+          <path
+            d="M17.4 26.2C18.2 27.6 19.1 28.2 20 28.2C20.9 28.2 21.8 27.6 22.6 26.2C21.6 26.9 20.8 27.1 20 27.1C19.2 27.1 18.4 26.9 17.4 26.2Z"
+            fill="#000000"
+          />
+        </mask>
       </defs>
-      <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#pi-brand-grad)" />
-      {/* Interlocking geometric blocks representing "Integração" */}
-      <polygon points="10,12 24,12 20,17 10,17" fill="url(#pi-brand-highlight)" />
-      <polygon points="20,12 30,12 20,28 10,28" fill="#ffffff" fillOpacity="0.96" />
-      <polygon points="20,23 30,23 30,28 16,28" fill="#c4b5fd" />
-      <circle cx="28" cy="14.5" r="2.2" fill="#34d399" />
+
+      {/* Rounded violet badge */}
+      <rect x="2" y="2" width="36" height="36" rx="11" fill={`url(#${gradId})`} />
+
+      {/* Robot silhouette with masked circular eyes & smile */}
+      <g mask={`url(#${maskId})`} fill="#ffffff">
+        {/* Top ball antenna */}
+        <circle cx="20" cy="8.2" r="2.3" />
+        <rect x="19.15" y="9.8" width="1.7" height="5.2" />
+
+        {/* Rectangular robot head */}
+        <rect x="10.6" y="14.6" width="18.8" height="15.2" rx="1.6" />
+
+        {/* Left & right rounded side ears */}
+        <path d="M9.4 18.6H8.3C7.1 18.6 6.2 19.5 6.2 20.7V23.9C6.2 25.1 7.1 26 8.3 26H9.4V18.6Z" fillOpacity="0.94" />
+        <path d="M30.6 18.6H31.7C32.9 18.6 33.8 19.5 33.8 20.7V23.9C33.8 25.1 32.9 26 31.7 26H30.6V18.6Z" fillOpacity="0.94" />
+      </g>
     </svg>
   );
 }

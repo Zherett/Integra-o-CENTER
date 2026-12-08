@@ -107,15 +107,31 @@
   }
 }
 
-/* Soft elevation for cards in both themes */
+/* Soft elevation with subtle glass translucency so Dashboard/Login watermark breathes cleanly */
 .geo-card {
-  background-color: var(--surface-card);
+  background-color: color-mix(in srgb, var(--surface-card) 86%, transparent);
+  backdrop-filter: blur(8px);
   border-color: var(--border-card);
   box-shadow: var(--shadow-card);
 }
 
 .geo-brand-glow {
   box-shadow: var(--glow-violet);
+}
+
+/* Official Projeto Integração watermark (only used on Login & Dashboard) */
+.pi-watermark-img {
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+
+html:not([data-theme="light"]) .pi-watermark-img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="light"] .pi-watermark-img {
+  filter: none;
 }
 
 /* Date picker icon contrast per theme */
