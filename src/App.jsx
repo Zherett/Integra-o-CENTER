@@ -14,11 +14,48 @@ import LoginPage from './pages/LoginPage';
 import PointsPage from './pages/PointsPage';
 import SettingsPage from './pages/SettingsPage';
 
+// Automatic one-time reload when a new GitHub Pages deploy replaces old lazy-chunk hashes
+const CHUNK_RELOAD_KEY = 'pi_chunk_reload_once';
+
+function lazyWithRetry(importer) {
+  return lazy(async () => {
+    try {
+      const mod = await importer();
+      try {
+        sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+      } catch {
+        // ignore storage errors
+      }
+      return mod;
+    } catch (err) {
+      const msg = String(err?.message || '');
+      const isChunkError =
+        msg.includes('dynamically imported module') ||
+        msg.includes('Failed to fetch') ||
+        msg.includes('Importing a module script failed') ||
+        err?.name === 'ChunkLoadError';
+
+      if (isChunkError) {
+        try {
+          if (!sessionStorage.getItem(CHUNK_RELOAD_KEY)) {
+            sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
+            window.location.reload();
+            return new Promise(() => {});
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
+      throw err;
+    }
+  });
+}
+
 // Lazy-load heavy modules to keep initial mobile load fast
-const DashboardPage = lazy(() => import('./pages/DashboardPage'));
-const AgendaPage = lazy(() => import('./pages/AgendaPage'));
-const SchoolsStudentsPage = lazy(() => import('./pages/SchoolsStudentsPage'));
-const ReportsPage = lazy(() => import('./pages/ReportsPage'));
+const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
+const AgendaPage = lazyWithRetry(() => import('./pages/AgendaPage'));
+const SchoolsStudentsPage = lazyWithRetry(() => import('./pages/SchoolsStudentsPage'));
+const ReportsPage = lazyWithRetry(() => import('./pages/ReportsPage'));
 
 function PageFallback() {
   return (
