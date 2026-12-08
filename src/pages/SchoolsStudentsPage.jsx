@@ -12,7 +12,7 @@ import {
   Search,
   UserPlus,
   Users,
-} from 'lucide-react';
+} from '../components/icons/GeoIcons';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import EmptyState from '../components/common/EmptyState';
 import Modal from '../components/common/Modal';
@@ -414,7 +414,7 @@ export default function SchoolsStudentsPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
               activeTab === 'students'
                 ? 'bg-violet-600 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             <Users className="h-4 w-4" />
@@ -426,7 +426,7 @@ export default function SchoolsStudentsPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
               activeTab === 'structure'
                 ? 'bg-violet-600 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             <Building2 className="h-4 w-4" />
@@ -490,7 +490,7 @@ export default function SchoolsStudentsPage() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Buscar por nome ou turma origem..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
                 />
               </div>
 
@@ -500,7 +500,7 @@ export default function SchoolsStudentsPage() {
                   setFilterSchool(e.target.value);
                   setFilterClass('');
                 }}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Todas as Escolas</option>
                 {db.Escolas.map((esc) => (
@@ -516,7 +516,7 @@ export default function SchoolsStudentsPage() {
                   setFilterSegment(e.target.value);
                   setFilterClass('');
                 }}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Todos Segmentos</option>
                 {SEGMENTS.map((s) => (
@@ -529,7 +529,7 @@ export default function SchoolsStudentsPage() {
               <select
                 value={filterClass}
                 onChange={(e) => setFilterClass(e.target.value)}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Todas as Turmas</option>
                 {filterClassesOptions.map((t) => (
@@ -543,7 +543,7 @@ export default function SchoolsStudentsPage() {
                 <select
                   value={filterSerie}
                   onChange={(e) => setFilterSerie(e.target.value)}
-                  className="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 >
                   <option value="">Série</option>
                   {SERIES_ORIGEM.map((s) => (
@@ -555,7 +555,7 @@ export default function SchoolsStudentsPage() {
                 <select
                   value={filterTeam}
                   onChange={(e) => setFilterTeam(e.target.value)}
-                  className="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 >
                   <option value="">Equipe</option>
                   {TEAM_NAMES.map((t) => (
@@ -600,7 +600,7 @@ export default function SchoolsStudentsPage() {
                           onClick={() => openStudentAudit(aluno.id_aluno)}
                           className="text-left min-w-0 flex-1"
                         >
-                          <p className="text-sm font-bold text-white hover:text-violet-300">
+                          <p className="text-sm font-bold text-slate-100 hover:text-violet-300">
                             {aluno.nome_completo}
                           </p>
                           <p className="mt-0.5 text-xs text-slate-400">
@@ -694,7 +694,7 @@ export default function SchoolsStudentsPage() {
                               <button
                                 type="button"
                                 onClick={() => openStudentAudit(aluno.id_aluno)}
-                                className="font-semibold text-white hover:text-violet-300 text-left flex items-center gap-2"
+                                className="font-semibold text-slate-100 hover:text-violet-300 text-left flex items-center gap-2"
                               >
                                 <span>{aluno.nome_completo}</span>
                                 {isArchived && (
@@ -724,7 +724,7 @@ export default function SchoolsStudentsPage() {
                                   type="button"
                                   onClick={() => openStudentAudit(aluno.id_aluno)}
                                   title="Ver perfil e extrato de pontos"
-                                  className="rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-slate-300 hover:border-violet-500/50 hover:text-white"
+                                  className="rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-slate-300 hover:border-violet-500/50 hover:text-slate-100"
                                 >
                                   <Eye className="h-4 w-4" />
                                 </button>
@@ -732,7 +732,7 @@ export default function SchoolsStudentsPage() {
                                   type="button"
                                   onClick={() => openEditStudentModal(aluno)}
                                   title="Editar dados cadastrais do aluno"
-                                  className="rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-slate-300 hover:border-violet-500/50 hover:text-white"
+                                  className="rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-slate-300 hover:border-violet-500/50 hover:text-slate-100"
                                 >
                                   <Pencil className="h-4 w-4" />
                                 </button>
@@ -787,7 +787,7 @@ export default function SchoolsStudentsPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-base font-bold text-white">{escola.nome_escola}</h3>
+                      <h3 className="text-base font-bold text-slate-100">{escola.nome_escola}</h3>
                       {escola.ativa === false && (
                         <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                           Inativa
@@ -803,7 +803,7 @@ export default function SchoolsStudentsPage() {
                       type="button"
                       onClick={() => openEditSchoolModal(escola)}
                       title="Editar escola"
-                      className="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:border-violet-500/50 hover:text-white"
+                      className="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:border-violet-500/50 hover:text-slate-100"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -835,7 +835,7 @@ export default function SchoolsStudentsPage() {
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <p className="text-sm font-semibold text-white">{turma.nome_turma}</p>
+                              <p className="text-sm font-semibold text-slate-100">{turma.nome_turma}</p>
                               {turma.ativa === false && (
                                 <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
                                   Inativa
@@ -863,7 +863,7 @@ export default function SchoolsStudentsPage() {
                               type="button"
                               onClick={() => openEditClassModal(turma)}
                               title="Editar turma"
-                              className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-300 hover:border-violet-500/50 hover:text-white"
+                              className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-300 hover:border-violet-500/50 hover:text-slate-100"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                             </button>
@@ -900,7 +900,7 @@ export default function SchoolsStudentsPage() {
               value={schoolName}
               onChange={(e) => setSchoolName(e.target.value)}
               placeholder="Ex.: EMEF Carlos Drummond de Andrade"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
           {editingSchool && (
@@ -957,7 +957,7 @@ export default function SchoolsStudentsPage() {
               disabled={Boolean(editingClass)}
               value={classForm.id_escola}
               onChange={(e) => setClassForm((f) => ({ ...f, id_escola: e.target.value }))}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white disabled:opacity-60 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 disabled:opacity-60 focus:border-violet-500 focus:outline-none"
             >
               <option value="">Selecione uma escola</option>
               {db.Escolas.map((esc) => (
@@ -976,7 +976,7 @@ export default function SchoolsStudentsPage() {
               <select
                 value={classForm.segmento}
                 onChange={(e) => setClassForm((f) => ({ ...f, segmento: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {SEGMENTS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -992,7 +992,7 @@ export default function SchoolsStudentsPage() {
               <select
                 value={classForm.turno}
                 onChange={(e) => setClassForm((f) => ({ ...f, turno: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {TURNOS.map((t) => (
                   <option key={t} value={t}>
@@ -1017,7 +1017,7 @@ export default function SchoolsStudentsPage() {
                   ? 'Ex.: 5º Ano C'
                   : 'Ex.: Turma 3 Manhã ou Turma 2 Tarde'
               }
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -1068,7 +1068,7 @@ export default function SchoolsStudentsPage() {
             type="button"
             onClick={() => setStudentMode('single')}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
-              studentMode === 'single' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-white'
+              studentMode === 'single' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             Cadastro Individual
@@ -1077,7 +1077,7 @@ export default function SchoolsStudentsPage() {
             type="button"
             onClick={() => setStudentMode('batch')}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
-              studentMode === 'batch' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-white'
+              studentMode === 'batch' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             Importação em Lote
@@ -1117,7 +1117,7 @@ export default function SchoolsStudentsPage() {
                           : f.turma_origem,
                   }));
                 }}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Selecione...</option>
                 {db.Escolas.map((esc) => (
@@ -1148,7 +1148,7 @@ export default function SchoolsStudentsPage() {
                         : {}),
                   }));
                 }}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Selecione...</option>
                 {studentFormClasses.map((t) => (
@@ -1171,7 +1171,7 @@ export default function SchoolsStudentsPage() {
                 value={studentForm.turma_origem}
                 onChange={(e) => setStudentForm((f) => ({ ...f, turma_origem: e.target.value }))}
                 placeholder="Ex.: 6º Ano A"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
               />
             </div>
 
@@ -1183,7 +1183,7 @@ export default function SchoolsStudentsPage() {
                 required
                 value={studentForm.serie_origem}
                 onChange={(e) => setStudentForm((f) => ({ ...f, serie_origem: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {allowedStudentSeries.map((s) => (
                   <option key={s} value={s}>
@@ -1201,7 +1201,7 @@ export default function SchoolsStudentsPage() {
                 required
                 value={studentForm.equipe}
                 onChange={(e) => setStudentForm((f) => ({ ...f, equipe: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {TEAM_NAMES.map((t) => (
                   <option key={t} value={t}>
@@ -1223,7 +1223,7 @@ export default function SchoolsStudentsPage() {
                 value={studentForm.nome_completo}
                 onChange={(e) => setStudentForm((f) => ({ ...f, nome_completo: e.target.value }))}
                 placeholder="Ex.: Maria Eduarda Silva"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
               />
             </div>
           ) : (
@@ -1242,7 +1242,7 @@ export default function SchoolsStudentsPage() {
                 value={studentForm.batch_names}
                 onChange={(e) => setStudentForm((f) => ({ ...f, batch_names: e.target.value }))}
                 placeholder={'Cole um nome por linha:\nJoão Victor Pereira\nLuana Mendes Castro\nPedro Augusto Ramos'}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
               />
             </div>
           )}
@@ -1309,7 +1309,7 @@ export default function SchoolsStudentsPage() {
                         : f.serie_origem,
                 }));
               }}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
             >
               {db.Escolas.map((esc) => (
                 <option key={esc.id_escola} value={esc.id_escola}>
@@ -1340,7 +1340,7 @@ export default function SchoolsStudentsPage() {
                         : f.serie_origem,
                 }));
               }}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
             >
               <option value="">Selecione a turma...</option>
               {transferClasses.map((t) => (
@@ -1360,7 +1360,7 @@ export default function SchoolsStudentsPage() {
                 type="text"
                 value={transferForm.turma_origem}
                 onChange={(e) => setTransferForm((f) => ({ ...f, turma_origem: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               />
             </div>
             <div>
@@ -1370,7 +1370,7 @@ export default function SchoolsStudentsPage() {
               <select
                 value={transferForm.serie_origem}
                 onChange={(e) => setTransferForm((f) => ({ ...f, serie_origem: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {allowedTransferSeries.map((s) => (
                   <option key={s} value={s}>
@@ -1420,7 +1420,7 @@ export default function SchoolsStudentsPage() {
               onChange={(e) =>
                 setEditStudentForm((f) => ({ ...f, nome_completo: e.target.value }))
               }
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -1436,7 +1436,7 @@ export default function SchoolsStudentsPage() {
                 onChange={(e) =>
                   setEditStudentForm((f) => ({ ...f, turma_origem: e.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               />
             </div>
 
@@ -1450,7 +1450,7 @@ export default function SchoolsStudentsPage() {
                 onChange={(e) =>
                   setEditStudentForm((f) => ({ ...f, serie_origem: e.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {(turmaMap.get(editStudentTarget?.id_turma_proj)?.segmento === '5_ANO'
                   ? ['5º']
@@ -1475,7 +1475,7 @@ export default function SchoolsStudentsPage() {
                 onChange={(e) =>
                   setEditStudentForm((f) => ({ ...f, equipe: e.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {TEAM_NAMES.map((t) => (
                   <option key={t} value={t}>
@@ -1492,7 +1492,7 @@ export default function SchoolsStudentsPage() {
                 Você está alterando a equipe de <strong>{editStudentTarget.equipe}</strong> para{' '}
                 <strong>{editStudentForm.equipe}</strong>.
               </p>
-              <label className="inline-flex cursor-pointer items-start gap-2 text-xs font-semibold text-white">
+              <label className="inline-flex cursor-pointer items-start gap-2 text-xs font-semibold text-slate-100">
                 <input
                   type="checkbox"
                   checked={editStudentForm.migrateLedgerTeam}

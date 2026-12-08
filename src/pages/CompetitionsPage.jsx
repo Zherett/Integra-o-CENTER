@@ -13,7 +13,7 @@ import {
   Plus,
   Trash2,
   Trophy,
-} from 'lucide-react';
+} from '../components/icons/GeoIcons';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import EmptyState from '../components/common/EmptyState';
 import Modal from '../components/common/Modal';
@@ -415,7 +415,7 @@ export default function CompetitionsPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
               subTab === 'executions'
                 ? 'bg-violet-600 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             <History className="h-4 w-4" />
@@ -427,7 +427,7 @@ export default function CompetitionsPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
               subTab === 'models'
                 ? 'bg-violet-600 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             <Layers className="h-4 w-4" />
@@ -439,7 +439,7 @@ export default function CompetitionsPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
               subTab === 'activities'
                 ? 'bg-violet-600 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             <Gamepad2 className="h-4 w-4" />
@@ -497,7 +497,7 @@ export default function CompetitionsPage() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base font-bold text-white">
+                          <h3 className="text-base font-bold text-slate-100">
                             {modelo?.nome_competicao || 'Competição'}
                           </h3>
                           <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-violet-300">
@@ -522,7 +522,7 @@ export default function CompetitionsPage() {
                           type="button"
                           onClick={() => openEditExecution(ex)}
                           title="Editar pódio (com estorno automático)"
-                          className="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:border-violet-500/50 hover:text-white"
+                          className="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:border-violet-500/50 hover:text-slate-100"
                         >
                           <Edit3 className="h-4 w-4" />
                         </button>
@@ -555,7 +555,7 @@ export default function CompetitionsPage() {
                             <div className="text-right">
                               <p
                                 className={`text-xs font-extrabold ${
-                                  rank === 0 ? 'text-slate-500' : 'text-white'
+                                  rank === 0 ? 'text-slate-500' : 'text-slate-100'
                                 }`}
                               >
                                 {rank === 0 ? 'Ausente' : `${rank}º Lugar`}
@@ -610,7 +610,7 @@ export default function CompetitionsPage() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-base font-bold text-white group-hover:text-violet-300 transition-colors">
+                        <h3 className="text-base font-bold text-slate-100 group-hover:text-violet-300 transition-colors">
                           {modelo.nome_competicao}
                         </h3>
                         <p className="mt-0.5 text-xs text-slate-400">
@@ -664,7 +664,7 @@ export default function CompetitionsPage() {
               value={newActivityName}
               onChange={(e) => setNewActivityName(e.target.value)}
               placeholder="Nome da nova atividade / jogo (Ex.: Corrida de Robôs Autônomos)"
-              className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
             <button
               type="submit"
@@ -688,7 +688,7 @@ export default function CompetitionsPage() {
                   className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-4"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-white">{atv.nome_atividade}</p>
+                    <p className="truncate text-sm font-bold text-slate-100">{atv.nome_atividade}</p>
                     <p className="text-xs text-slate-400">
                       Usada em {linkedModels}{' '}
                       {linkedModels === 1 ? 'modelo de competição' : 'modelos de competição'}
@@ -733,8 +733,8 @@ export default function CompetitionsPage() {
                 onClick={() => setExecSourceMode('existing')}
                 className={`rounded-xl border px-4 py-3 text-left transition-all ${
                   execSourceMode === 'existing'
-                    ? 'border-violet-500 bg-violet-600/20 text-white'
-                    : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'
+                    ? 'border-violet-500 bg-violet-600/20 text-slate-100'
+                    : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <p className="text-sm font-bold">Utilizar competição existente</p>
@@ -745,8 +745,8 @@ export default function CompetitionsPage() {
                 onClick={() => setExecSourceMode('new')}
                 className={`rounded-xl border px-4 py-3 text-left transition-all ${
                   execSourceMode === 'new'
-                    ? 'border-violet-500 bg-violet-600/20 text-white'
-                    : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'
+                    ? 'border-violet-500 bg-violet-600/20 text-slate-100'
+                    : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <p className="text-sm font-bold">Criar nova competição</p>
@@ -782,7 +782,7 @@ export default function CompetitionsPage() {
                     assumeAllPresent: false,
                   }));
                 }}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white disabled:opacity-60 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 disabled:opacity-60 focus:border-violet-500 focus:outline-none"
               >
                 {db.Escolas.map((esc) => (
                   <option key={esc.id_escola} value={esc.id_escola}>
@@ -813,7 +813,7 @@ export default function CompetitionsPage() {
                     assumeAllPresent: false,
                   }));
                 }}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white disabled:opacity-60 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 disabled:opacity-60 focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Selecione...</option>
                 {execClassesForSchool.map((t) => (
@@ -835,7 +835,7 @@ export default function CompetitionsPage() {
                 onChange={(e) =>
                   setExecForm((f) => ({ ...f, data: e.target.value, assumeAllPresent: false }))
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               />
             </div>
           </div>
@@ -869,7 +869,7 @@ export default function CompetitionsPage() {
                       }`}
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-white truncate">{m.nome_competicao}</p>
+                        <p className="text-sm font-bold text-slate-100 truncate">{m.nome_competicao}</p>
                         <p className="text-xs text-slate-400">
                           {atividadeMap.get(m.id_atividade)} •{' '}
                           <span className="text-violet-300">
@@ -919,7 +919,7 @@ export default function CompetitionsPage() {
                       setExecForm((f) => ({ ...f, new_nome_competicao: e.target.value }))
                     }
                     placeholder="Ex.: Copa Memória — Etapa 2"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -931,7 +931,7 @@ export default function CompetitionsPage() {
                     onChange={(e) =>
                       setExecForm((f) => ({ ...f, new_id_atividade: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                   >
                     {db.Atividades.map((a) => (
                       <option key={a.id_atividade} value={a.id_atividade}>
@@ -956,7 +956,7 @@ export default function CompetitionsPage() {
                       setExecForm((f) => ({ ...f, new_inline_activity: e.target.value }))
                     }
                     placeholder="Ex.: Labirinto Programável"
-                    className="w-full rounded-xl border border-violet-500/40 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-violet-500/40 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                   />
                 </div>
               )}
@@ -975,7 +975,7 @@ export default function CompetitionsPage() {
                       onChange={(e) =>
                         setExecForm((f) => ({ ...f, [`pts_${pos}`]: e.target.value }))
                       }
-                      className="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-center text-sm font-bold text-white focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-center text-sm font-bold text-slate-100 focus:border-violet-500 focus:outline-none"
                     />
                   </div>
                 ))}
@@ -986,7 +986,7 @@ export default function CompetitionsPage() {
             previewModel && (
               <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold text-white">{previewModel.nome_competicao}</p>
+                  <p className="text-sm font-bold text-slate-100">{previewModel.nome_competicao}</p>
                   <p className="text-xs text-slate-400">
                     Pontuação travada: 1º {previewModel.pts_1} • 2º {previewModel.pts_2} • 3º{' '}
                     {previewModel.pts_3} • 4º {previewModel.pts_4}
@@ -1032,7 +1032,7 @@ export default function CompetitionsPage() {
                             podium: { ...f.podium, [team]: Number(e.target.value) },
                           }))
                         }
-                        className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-white focus:border-violet-500 focus:outline-none"
+                        className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-slate-100 focus:border-violet-500 focus:outline-none"
                       >
                         {PODIUM_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -1166,7 +1166,7 @@ export default function CompetitionsPage() {
               value={modelForm.nome_competicao}
               onChange={(e) => setModelForm((f) => ({ ...f, nome_competicao: e.target.value }))}
               placeholder="Ex.: Desafio Robótico — Fase 2"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -1177,7 +1177,7 @@ export default function CompetitionsPage() {
             <select
               value={modelForm.id_atividade}
               onChange={(e) => setModelForm((f) => ({ ...f, id_atividade: e.target.value }))}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
             >
               {db.Atividades.map((a) => (
                 <option key={a.id_atividade} value={a.id_atividade}>
@@ -1199,7 +1199,7 @@ export default function CompetitionsPage() {
                 value={modelForm.inline_activity}
                 onChange={(e) => setModelForm((f) => ({ ...f, inline_activity: e.target.value }))}
                 placeholder="Ex.: Batalha de Algoritmos"
-                className="w-full rounded-xl border border-violet-500/40 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-violet-500/40 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               />
             </div>
           )}
@@ -1222,7 +1222,7 @@ export default function CompetitionsPage() {
                     onChange={(e) =>
                       setModelForm((f) => ({ ...f, [`pts_${pos}`]: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 text-center text-sm font-bold text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 text-center text-sm font-bold text-slate-100 focus:border-violet-500 focus:outline-none"
                   />
                 </div>
               ))}
@@ -1292,7 +1292,7 @@ export default function CompetitionsPage() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <p className="text-sm font-bold text-white">
+                          <p className="text-sm font-bold text-slate-100">
                             {escolaMap.get(ex.id_escola)} — {turma?.nome_turma}
                           </p>
                         </div>

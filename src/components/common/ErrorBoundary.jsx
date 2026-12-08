@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { AlertTriangle, RotateCcw } from '../icons/GeoIcons';
 
 export default class ErrorBoundary extends Component {
   constructor(props) {
@@ -26,7 +26,7 @@ export default class ErrorBoundary extends Component {
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/15 text-red-400">
               <AlertTriangle className="h-7 w-7" />
             </div>
-            <h1 className="text-xl font-extrabold text-white">Algo deu errado no Painel</h1>
+            <h1 className="text-xl font-extrabold text-slate-100">Algo deu errado no Painel</h1>
             <p className="text-sm text-slate-400 leading-relaxed">{this.state.message}</p>
             <button
               type="button"

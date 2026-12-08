@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, X } from '../icons/GeoIcons';
 import { useApp } from '../../context/useApp';
 
 export default function ToastContainer() {
@@ -25,7 +25,7 @@ export default function ToastContainer() {
         return (
           <div
             key={toast.id}
-            className={`flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-xl shadow-black/50 ${styles}`}
+            className={`flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-xl shadow-black/25 ${styles}`}
           >
             <Icon className="mt-0.5 h-5 w-5 shrink-0" />
             <p className="flex-1 text-sm font-medium leading-snug">{toast.message}</p>

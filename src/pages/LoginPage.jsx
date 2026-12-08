@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff, Lock, ShieldCheck, Sparkles, User } from 'lucide-react';
+import { BrandMark, Eye, EyeOff, Lock, ShieldCheck, User } from '../components/icons/GeoIcons';
 import { useApp } from '../context/useApp';
 
 export default function LoginPage() {
@@ -31,16 +31,16 @@ export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 right-10 h-80 w-80 rounded-full bg-purple-600/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 right-10 h-80 w-80 rounded-full bg-indigo-600/15 blur-3xl" />
 
       <div className="relative w-full max-w-md">
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/95 p-7 sm:p-8 shadow-2xl shadow-black/60">
+        <div className="geo-card rounded-3xl border border-slate-800 p-7 sm:p-8">
           {/* Logo & Title */}
           <div className="text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-purple-500 text-white shadow-lg shadow-violet-600/35">
-              <Sparkles className="h-7 w-7" />
+            <div className="mx-auto mb-4 inline-flex rounded-2xl geo-brand-glow">
+              <BrandMark className="h-14 w-14" />
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-white">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-100">
               Projeto Integração
             </h1>
             <p className="mt-1 text-sm font-medium text-violet-300">
@@ -65,7 +65,7 @@ export default function LoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Digite seu usuário"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
                 />
               </div>
             </div>
@@ -86,13 +86,13 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Digite sua senha"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-10 pr-11 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-10 pr-11 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass((s) => !s)}
                   aria-label="Alternar visibilidade da senha"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-100"
                 >
                   {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -108,7 +108,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-600/30 hover:from-violet-500 hover:to-purple-500 disabled:opacity-60 transition-all"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-600/30 hover:from-violet-500 hover:to-indigo-500 disabled:opacity-60 transition-all"
             >
               <ShieldCheck className="h-4 w-4" />
               {submitting ? 'Validando acesso...' : 'Entrar no Painel'}

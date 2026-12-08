@@ -1,4 +1,4 @@
-import { Award, Building2, Calendar, GraduationCap, MinusCircle, PlusCircle, ShieldAlert, Trophy } from 'lucide-react';
+import { Award, Building2, Calendar, GraduationCap, MinusCircle, PlusCircle, ShieldAlert, Trophy } from '../icons/GeoIcons';
 import { useApp } from '../../context/useApp';
 import { formatDateBR, formatPoints, formatSignedPoints } from '../../utils/formatters';
 import { computeStudentAudit } from '../../utils/rules';
@@ -79,23 +79,23 @@ export default function StudentAuditModal() {
             <div className="flex items-center gap-2">
               <GraduationCap className="h-4 w-4 text-violet-400 shrink-0" />
               <span className="truncate">
-                Projeto: <strong className="text-white">{turma?.nome_turma || '—'}</strong>
+                Projeto: <strong className="text-slate-100">{turma?.nome_turma || '—'}</strong>
               </span>
             </div>
             <div className="flex items-center gap-2 sm:col-span-2">
               <Award className="h-4 w-4 text-violet-400 shrink-0" />
               <span>
-                Turma de Origem: <strong className="text-white">{aluno.turma_origem}</strong>
+                Turma de Origem: <strong className="text-slate-100">{aluno.turma_origem}</strong>
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col justify-center rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-950/70 to-slate-900 p-4 text-center">
+        <div className="flex flex-col justify-center rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-500/15 to-slate-900 p-4 text-center">
           <span className="text-xs font-semibold uppercase tracking-wider text-violet-300">
             Pontuação Total Atual
           </span>
-          <span className="mt-1 text-3xl font-extrabold text-white">
+          <span className="mt-1 text-3xl font-extrabold text-slate-100">
             {formatPoints(totals.total)}
           </span>
           <span className="text-xs text-slate-400">pontos acumulados</span>

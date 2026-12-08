@@ -1,5 +1,5 @@
 import { useEffect, useId } from 'react';
-import { X } from 'lucide-react';
+import { X } from '../icons/GeoIcons';
 
 // Reference counter ensures stacked modals (e.g. Modal + ConfirmDialog) preserve body scroll lock
 let openModalCount = 0;
@@ -39,7 +39,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
@@ -52,7 +52,7 @@ export default function Modal({
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-800 px-5 py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-bold text-white leading-tight truncate">
+            <h2 id={titleId} className="text-lg font-bold text-slate-100 leading-tight truncate">
               {title}
             </h2>
             {subtitle && <p className="mt-0.5 text-xs text-slate-400">{subtitle}</p>}
@@ -63,7 +63,7 @@ export default function Modal({
               type="button"
               onClick={onClose}
               aria-label="Fechar modal"
-              className="rounded-xl p-2 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
+              className="rounded-xl p-2 text-slate-400 hover:bg-slate-800 hover:text-slate-100 transition-colors"
             >
               <X className="h-5 w-5" />
             </button>

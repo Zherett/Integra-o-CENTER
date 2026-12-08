@@ -18,7 +18,7 @@ import {
   Table2,
   Trash2,
   Users,
-} from 'lucide-react';
+} from '../components/icons/GeoIcons';
 import EmptyState from '../components/common/EmptyState';
 import { useApp } from '../context/useApp';
 import { api } from '../services/api';
@@ -477,13 +477,13 @@ export default function AgendaPage() {
             <button
               type="button"
               onClick={() => setConfigMode(false)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-slate-100"
               title="Voltar para visualização"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-white">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-100">
                 Configurar Agenda Semanal
               </h2>
               <p className="text-xs text-slate-400">
@@ -556,7 +556,7 @@ export default function AgendaPage() {
                 className={`relative flex flex-col items-center justify-center rounded-xl py-2.5 px-1 text-center transition-all ${
                   isSelected
                     ? 'bg-violet-600 text-white shadow'
-                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
                 }`}
               >
                 {hasConflict && (
@@ -579,7 +579,7 @@ export default function AgendaPage() {
         <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-4">
             <div>
-              <h3 className="text-base font-extrabold text-white">
+              <h3 className="text-base font-extrabold text-slate-100">
                 {WEEKDAY_MAP[activeConfigDay]?.label}
               </h3>
               <p className="text-xs text-slate-400">
@@ -596,7 +596,7 @@ export default function AgendaPage() {
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
                   currentDayCfg.mode === 'ESCOLA'
                     ? 'bg-violet-600 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <Building2 className="h-3.5 w-3.5" />
@@ -610,7 +610,7 @@ export default function AgendaPage() {
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
                   currentDayCfg.mode === 'ATIVIDADE_INTERNA'
                     ? 'bg-violet-600 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <Briefcase className="h-3.5 w-3.5" />
@@ -635,7 +635,7 @@ export default function AgendaPage() {
                     }))
                   }
                   placeholder={DEFAULT_INTERNAL_ACTIVITY_LABEL}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
                 />
               </div>
               <div className="max-w-xs">
@@ -652,7 +652,7 @@ export default function AgendaPage() {
                     }))
                   }
                   placeholder="Ex.: 08:00 - 17:00"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -663,7 +663,7 @@ export default function AgendaPage() {
                 <select
                   value={schoolPickerValue}
                   onChange={(e) => setSchoolPickerValue(e.target.value)}
-                  className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 >
                   <option value="">
                     {availableSchoolsToAdd.length > 0
@@ -713,7 +713,7 @@ export default function AgendaPage() {
                               {schoolIdx + 1}
                             </span>
                             <div className="min-w-0">
-                              <h4 className="truncate text-sm sm:text-base font-bold text-white">
+                              <h4 className="truncate text-sm sm:text-base font-bold text-slate-100">
                                 {escola?.nome_escola || 'Escola não encontrada'}
                               </h4>
                               <p className="text-[11px] text-slate-400">
@@ -747,7 +747,7 @@ export default function AgendaPage() {
                                   disabled={schoolIdx === 0}
                                   onClick={() => handleMoveSchool(schoolIdx, -1)}
                                   title="Subir escola na ordem do dia"
-                                  className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:text-white disabled:opacity-30"
+                                  className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:text-slate-100 disabled:opacity-30"
                                 >
                                   <ArrowUp className="h-3.5 w-3.5" />
                                 </button>
@@ -756,7 +756,7 @@ export default function AgendaPage() {
                                   disabled={schoolIdx === currentDayCfg.schools.length - 1}
                                   onClick={() => handleMoveSchool(schoolIdx, 1)}
                                   title="Descer escola na ordem do dia"
-                                  className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:text-white disabled:opacity-30"
+                                  className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:text-slate-100 disabled:opacity-30"
                                 >
                                   <ArrowDown className="h-3.5 w-3.5" />
                                 </button>
@@ -805,7 +805,7 @@ export default function AgendaPage() {
                                           handleMoveClassItem(schoolBlock.id_escola, itemIdx, -1)
                                         }
                                         aria-label="Subir turma"
-                                        className="rounded-md border border-slate-700 bg-slate-800 p-1 text-slate-300 hover:text-white disabled:opacity-30"
+                                        className="rounded-md border border-slate-700 bg-slate-800 p-1 text-slate-300 hover:text-slate-100 disabled:opacity-30"
                                       >
                                         <ArrowUp className="h-3 w-3" />
                                       </button>
@@ -816,13 +816,13 @@ export default function AgendaPage() {
                                           handleMoveClassItem(schoolBlock.id_escola, itemIdx, 1)
                                         }
                                         aria-label="Descer turma"
-                                        className="rounded-md border border-slate-700 bg-slate-800 p-1 text-slate-300 hover:text-white disabled:opacity-30"
+                                        className="rounded-md border border-slate-700 bg-slate-800 p-1 text-slate-300 hover:text-slate-100 disabled:opacity-30"
                                       >
                                         <ArrowDown className="h-3 w-3" />
                                       </button>
                                     </div>
                                     <div className="min-w-0">
-                                      <p className="truncate text-sm font-bold text-white">
+                                      <p className="truncate text-sm font-bold text-slate-100">
                                         {cls?.nome_turma || 'Turma removida'}
                                       </p>
                                       <p className="text-[11px] text-slate-400">
@@ -851,7 +851,7 @@ export default function AgendaPage() {
                                             { turno: e.target.value }
                                           )
                                         }
-                                        className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs font-semibold text-white focus:border-violet-500 focus:outline-none"
+                                        className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs font-semibold text-slate-100 focus:border-violet-500 focus:outline-none"
                                       >
                                         {TURNOS.map((t) => (
                                           <option key={t} value={t}>
@@ -898,7 +898,7 @@ export default function AgendaPage() {
                                               )
                                             }
                                             placeholder="Ex.: 7º TEMPO"
-                                            className="w-full rounded-lg border border-violet-500/50 bg-slate-950 px-2.5 py-2 text-xs font-bold text-white focus:outline-none"
+                                            className="w-full rounded-lg border border-violet-500/50 bg-slate-950 px-2.5 py-2 text-xs font-bold text-slate-100 focus:outline-none"
                                           />
                                           <button
                                             type="button"
@@ -935,7 +935,7 @@ export default function AgendaPage() {
                                             )
                                           }
                                           placeholder="Ex.: 07:30 - 08:20"
-                                          className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pl-8 pr-2.5 text-xs text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                                          className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pl-8 pr-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
                                         />
                                       </div>
                                     </div>
@@ -967,7 +967,7 @@ export default function AgendaPage() {
                                 [schoolBlock.id_escola]: e.target.value,
                               }))
                             }
-                            className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs sm:text-sm text-white focus:border-violet-500 focus:outline-none"
+                            className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                           >
                             <option value="">Adicionar turma desta escola...</option>
                             {allSchoolClasses.map((cls) => (
@@ -1022,7 +1022,7 @@ export default function AgendaPage() {
       {/* Top Action Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base sm:text-lg font-extrabold text-white">Agenda Semanal</h2>
+          <h2 className="text-base sm:text-lg font-extrabold text-slate-100">Agenda Semanal</h2>
           <p className="text-xs text-slate-400">
             {totalStats.schoolsCount} escola(s) alocada(s) • {totalStats.classesCount}{' '}
             atendimento(s) semanais (Segunda a Sexta)
@@ -1036,7 +1036,7 @@ export default function AgendaPage() {
               type="button"
               onClick={() => setViewMode('cards')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                viewMode === 'cards' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
+                viewMode === 'cards' ? 'bg-slate-800 text-slate-100' : 'text-slate-400 hover:text-slate-100'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -1046,7 +1046,7 @@ export default function AgendaPage() {
               type="button"
               onClick={() => setViewMode('table')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                viewMode === 'table' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
+                viewMode === 'table' ? 'bg-slate-800 text-slate-100' : 'text-slate-400 hover:text-slate-100'
               }`}
             >
               <Table2 className="h-3.5 w-3.5" />
@@ -1183,7 +1183,7 @@ export default function AgendaPage() {
                       {idx === 0 && (
                         <td
                           rowSpan={flatRows.length}
-                          className="border-r border-slate-800/80 px-4 py-3.5 align-top font-extrabold text-white"
+                          className="border-r border-slate-800/80 px-4 py-3.5 align-top font-extrabold text-slate-100"
                         >
                           <div className="flex flex-col gap-1">
                             <span>{dayBlock.day.upperLabel}</span>
@@ -1220,7 +1220,7 @@ export default function AgendaPage() {
                             {TURNO_LABELS[row.item.turno] || row.item.turno}
                           </td>
                           <td className="px-4 py-3">
-                            <p className="font-bold text-white">
+                            <p className="font-bold text-slate-100">
                               {row.item.turma?.nome_turma || 'Turma não encontrada'}
                             </p>
                             {row.item.turma && (
@@ -1292,7 +1292,7 @@ export default function AgendaPage() {
                   <CalendarDays
                     className={`h-4 w-4 ${isToday ? 'text-violet-400' : 'text-slate-400'}`}
                   />
-                  <h3 className="text-sm sm:text-base font-extrabold tracking-wide text-white">
+                  <h3 className="text-sm sm:text-base font-extrabold tracking-wide text-slate-100">
                     {dayBlock.day.label}
                   </h3>
                   {isToday && (
@@ -1327,7 +1327,7 @@ export default function AgendaPage() {
                     <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-900/70 px-4 py-3">
                       <div className="flex items-center gap-2 min-w-0">
                         <Building2 className="h-4 w-4 shrink-0 text-violet-400" />
-                        <h4 className="truncate text-sm sm:text-base font-bold text-white">
+                        <h4 className="truncate text-sm sm:text-base font-bold text-slate-100">
                           {sch.escola?.nome_escola || 'Escola removida'}
                         </h4>
                       </div>
@@ -1360,7 +1360,7 @@ export default function AgendaPage() {
 
                               {/* Class & Turno info */}
                               <div className="min-w-0">
-                                <p className="text-sm sm:text-base font-bold text-white leading-tight">
+                                <p className="text-sm sm:text-base font-bold text-slate-100 leading-tight">
                                   {item.turma?.nome_turma || 'Turma não encontrada'}
                                 </p>
                                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
@@ -1415,7 +1415,7 @@ export default function AgendaPage() {
                         <Briefcase className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-sm sm:text-base font-bold text-white">
+                        <p className="text-sm sm:text-base font-bold text-slate-100">
                           {internal.observacao || DEFAULT_INTERNAL_ACTIVITY_LABEL}
                         </p>
                         <p className="text-xs text-violet-200/80">

@@ -5,18 +5,19 @@ import Header from './components/layout/Header';
 import Sidebar from './components/layout/Sidebar';
 import StudentAuditModal from './components/students/StudentAuditModal';
 import { AppProvider } from './context/AppContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { useApp } from './context/useApp';
-import AgendaPage from './pages/AgendaPage';
 import AttendancePage from './pages/AttendancePage';
 import CompetitionsPage from './pages/CompetitionsPage';
 import LessonsPage from './pages/LessonsPage';
 import LoginPage from './pages/LoginPage';
 import PointsPage from './pages/PointsPage';
-import SchoolsStudentsPage from './pages/SchoolsStudentsPage';
 import SettingsPage from './pages/SettingsPage';
 
-// Lazy-load heavy visualization & spreadsheet export bundles to keep initial mobile load fast
+// Lazy-load heavy modules to keep initial mobile load fast
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const AgendaPage = lazy(() => import('./pages/AgendaPage'));
+const SchoolsStudentsPage = lazy(() => import('./pages/SchoolsStudentsPage'));
 const ReportsPage = lazy(() => import('./pages/ReportsPage'));
 
 function PageFallback() {
@@ -90,10 +91,12 @@ function AppShell() {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <AppProvider>
-        <AppShell />
-      </AppProvider>
-    </ErrorBoundary>
+    <ThemeProvider>
+      <ErrorBoundary>
+        <AppProvider>
+          <AppShell />
+        </AppProvider>
+      </ErrorBoundary>
+    </ThemeProvider>
   );
 }

@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from '../icons/GeoIcons';
 import Modal from './Modal';
 
 export default function ConfirmDialog({

@@ -18,7 +18,7 @@ import {
   Sparkles,
   Trash2,
   Trophy,
-} from 'lucide-react';
+} from '../components/icons/GeoIcons';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import EmptyState from '../components/common/EmptyState';
 import Modal from '../components/common/Modal';
@@ -288,7 +288,7 @@ export default function ReportsPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
               mainTab === 'activities'
                 ? 'bg-violet-600 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             <FileText className="h-4 w-4" />
@@ -300,7 +300,7 @@ export default function ReportsPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
               mainTab === 'spreadsheets'
                 ? 'bg-violet-600 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-400 hover:text-slate-100'
             }`}
           >
             <FileSpreadsheet className="h-4 w-4" />
@@ -335,8 +335,8 @@ export default function ReportsPage() {
                   onClick={() => setReportMode('weekly')}
                   className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                     reportMode === 'weekly'
-                      ? 'border-violet-500 bg-violet-600/20 text-white'
-                      : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'
+                      ? 'border-violet-500 bg-violet-600/20 text-slate-100'
+                      : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-100'
                   }`}
                 >
                   <Calendar className="h-4 w-4 text-violet-400" />
@@ -347,8 +347,8 @@ export default function ReportsPage() {
                   onClick={() => setReportMode('custom')}
                   className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                     reportMode === 'custom'
-                      ? 'border-violet-500 bg-violet-600/20 text-white'
-                      : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'
+                      ? 'border-violet-500 bg-violet-600/20 text-slate-100'
+                      : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-100'
                   }`}
                 >
                   <CalendarRange className="h-4 w-4 text-violet-400" />
@@ -425,7 +425,7 @@ export default function ReportsPage() {
                       value={weekRefDate}
                       onChange={(e) => e.target.value && setWeekRefDate(e.target.value)}
                       title="Ir para a semana de uma data específica"
-                      className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+                      className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 focus:border-violet-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -464,13 +464,13 @@ export default function ReportsPage() {
                       type="date"
                       value={customStart}
                       onChange={(e) => setCustomStart(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                     />
                     <input
                       type="date"
                       value={customEnd}
                       onChange={(e) => setCustomEnd(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                     />
                   </div>
                   {isInvalidCustomRange && (
@@ -489,7 +489,7 @@ export default function ReportsPage() {
                 <select
                   value={activitySchoolFilter}
                   onChange={(e) => setActivitySchoolFilter(e.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 >
                   <option value="">Todas as Escolas (Padrão)</option>
                   {db.Escolas.map((esc) => (
@@ -544,7 +544,7 @@ export default function ReportsPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <BookOpen className="h-5 w-5 text-violet-400" />
-                <h3 className="text-sm sm:text-base font-bold text-white">
+                <h3 className="text-sm sm:text-base font-bold text-slate-100">
                   1. Atividades e Aulas Realizadas em Sala ({compiledReport.lessons.length}{' '}
                   distintas)
                 </h3>
@@ -569,7 +569,7 @@ export default function ReportsPage() {
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h4 className="text-sm sm:text-base font-bold text-white">
+                        <h4 className="text-sm sm:text-base font-bold text-slate-100">
                           {idx + 1}. {lesson.titulo}
                         </h4>
                         {lesson.descricao && (
@@ -612,7 +612,7 @@ export default function ReportsPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <Trophy className="h-5 w-5 text-amber-400" />
-                <h3 className="text-sm sm:text-base font-bold text-white">
+                <h3 className="text-sm sm:text-base font-bold text-slate-100">
                   2. Competições Realizadas em Sala ({compiledReport.competitions.length} distintas)
                 </h3>
               </div>
@@ -634,7 +634,7 @@ export default function ReportsPage() {
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h4 className="text-sm sm:text-base font-bold text-white">
+                        <h4 className="text-sm sm:text-base font-bold text-slate-100">
                           {idx + 1}. {comp.nome_competicao}
                         </h4>
                         {comp.nome_atividade && (
@@ -681,7 +681,7 @@ export default function ReportsPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-cyan-400" />
-                <h3 className="text-sm sm:text-base font-bold text-white">
+                <h3 className="text-sm sm:text-base font-bold text-slate-100">
                   3. Atividades Extras e Eventos Institucionais (
                   {compiledReport.extraActivities.length} no período)
                 </h3>
@@ -691,7 +691,7 @@ export default function ReportsPage() {
                   <button
                     type="button"
                     onClick={() => setShowAllExtras((v) => !v)}
-                    className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-violet-500/50 hover:text-white"
+                    className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-violet-500/50 hover:text-slate-100"
                   >
                     {showAllExtras
                       ? `Mostrar apenas do período (${compiledReport.extraActivities.length})`
@@ -734,7 +734,7 @@ export default function ReportsPage() {
                         <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/15 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
                           {formatDateBR(ext.data)}
                         </span>
-                        <h4 className="text-sm sm:text-base font-bold text-white">{ext.nome}</h4>
+                        <h4 className="text-sm sm:text-base font-bold text-slate-100">{ext.nome}</h4>
                       </div>
                       <p className="whitespace-pre-line text-xs sm:text-sm text-slate-300 leading-relaxed">
                         {ext.descricao}
@@ -746,7 +746,7 @@ export default function ReportsPage() {
                         type="button"
                         onClick={() => openEditExtraModal(ext)}
                         title="Editar atividade extra"
-                        className="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:border-violet-500/50 hover:text-white"
+                        className="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:border-violet-500/50 hover:text-slate-100"
                       >
                         <Edit3 className="h-4 w-4" />
                       </button>
@@ -805,7 +805,7 @@ export default function ReportsPage() {
                   onChange={(e) =>
                     setFilters((f) => ({ ...f, id_escola: e.target.value, id_turma_proj: '' }))
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 >
                   <option value="">Todas as Escolas</option>
                   {db.Escolas.map((esc) => (
@@ -825,7 +825,7 @@ export default function ReportsPage() {
                   onChange={(e) =>
                     setFilters((f) => ({ ...f, segmento: e.target.value, id_turma_proj: '' }))
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 >
                   <option value="">Todos Segmentos</option>
                   {SEGMENTS.map((s) => (
@@ -843,7 +843,7 @@ export default function ReportsPage() {
                 <select
                   value={filters.id_turma_proj}
                   onChange={(e) => setFilters((f) => ({ ...f, id_turma_proj: e.target.value }))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 >
                   <option value="">Todas as Turmas</option>
                   {filteredClasses.map((t) => (
@@ -862,7 +862,7 @@ export default function ReportsPage() {
                   type="date"
                   value={filters.data_inicio}
                   onChange={(e) => setFilters((f) => ({ ...f, data_inicio: e.target.value }))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 />
               </div>
 
@@ -874,7 +874,7 @@ export default function ReportsPage() {
                   type="date"
                   value={filters.data_fim}
                   onChange={(e) => setFilters((f) => ({ ...f, data_fim: e.target.value }))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -921,7 +921,7 @@ export default function ReportsPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold text-white">{card.title}</h3>
+                    <h3 className="text-base font-bold text-slate-100">{card.title}</h3>
                     <p className="mt-1 text-xs text-slate-400 leading-relaxed">
                       {card.description}
                     </p>
@@ -968,7 +968,7 @@ export default function ReportsPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-5 py-4">
               <div className="flex items-center gap-2">
                 <Download className="h-4 w-4 text-violet-400" />
-                <h3 className="text-sm font-bold text-white">
+                <h3 className="text-sm font-bold text-slate-100">
                   Pré-visualização:{' '}
                   {reportCards.find((c) => c.id === previewTab)?.title} ({activePreviewRows.length}{' '}
                   linhas)
@@ -1040,7 +1040,7 @@ export default function ReportsPage() {
               value={extraForm.nome}
               onChange={(e) => setExtraForm((f) => ({ ...f, nome: e.target.value }))}
               placeholder="Ex.: Participação em Palestra de Robótica Educacional"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -1053,7 +1053,7 @@ export default function ReportsPage() {
               required
               value={extraForm.data}
               onChange={(e) => setExtraForm((f) => ({ ...f, data: e.target.value }))}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -1067,7 +1067,7 @@ export default function ReportsPage() {
               value={extraForm.descricao}
               onChange={(e) => setExtraForm((f) => ({ ...f, descricao: e.target.value }))}
               placeholder="Descreva o que foi realizado, participantes ou resultados relevantes para constar no relatório..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
 

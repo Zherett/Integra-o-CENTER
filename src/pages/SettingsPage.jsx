@@ -11,7 +11,7 @@ import {
   Shield,
   Upload,
   XCircle,
-} from 'lucide-react';
+} from '../components/icons/GeoIcons';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import { useApp } from '../context/useApp';
 import { api } from '../services/api';
@@ -177,7 +177,7 @@ export default function SettingsPage() {
       {/* 1. Data Source & Google Sheets Mode */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-5">
         <div>
-          <h2 className="text-base font-bold text-white">Integração e Armazenamento de Dados</h2>
+          <h2 className="text-base font-bold text-slate-100">Integração e Armazenamento de Dados</h2>
           <p className="text-xs text-slate-400">
             Alterne entre o Modo Demonstração local e a integração em produção via Google Sheets
             (Apps Script Web App)
@@ -199,7 +199,7 @@ export default function SettingsPage() {
                 <Database className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Modo Demonstração (Local)</p>
+                <p className="text-sm font-bold text-slate-100">Modo Demonstração (Local)</p>
                 <p className="mt-0.5 text-xs text-slate-400">
                   Persiste tudo no navegador (<code className="text-slate-300">localStorage</code>)
                   com dados realistas para testes imediatos.
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                 <Cloud className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Modo Google Sheets (Produção)</p>
+                <p className="text-sm font-bold text-slate-100">Modo Google Sheets (Produção)</p>
                 <p className="mt-0.5 text-xs text-slate-400">
                   Sincroniza as 13 abas oficiais em tempo real via URL do Google Apps Script Web App.
                 </p>
@@ -241,7 +241,7 @@ export default function SettingsPage() {
                   setTestResult(null);
                 }}
                 placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
               />
               <button
                 type="button"
@@ -295,7 +295,7 @@ export default function SettingsPage() {
             <Shield className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-white">Administradores do Sistema (2 Perfis)</h2>
+            <h2 className="text-base font-bold text-slate-100">Administradores do Sistema (2 Perfis)</h2>
             <p className="text-xs text-slate-400">
               Atualize o nome de exibição ou redefina a senha de acesso dos administradores
             </p>
@@ -335,7 +335,7 @@ export default function SettingsPage() {
                         [user.id_usuario]: { ...draft, nome_exibicao: e.target.value },
                       }))
                     }
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
                   />
                 </div>
 
@@ -355,7 +355,7 @@ export default function SettingsPage() {
                         }))
                       }
                       placeholder="Mínimo 4 caracteres"
-                      className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2.5 pl-9 pr-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -378,7 +378,7 @@ export default function SettingsPage() {
       <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-4">
           <div>
-            <h3 className="text-sm font-bold text-white">Backup e Restauração Local (.JSON)</h3>
+            <h3 className="text-sm font-bold text-slate-100">Backup e Restauração Local (.JSON)</h3>
             <p className="text-xs text-slate-400">
               Salve uma cópia de segurança das 13 abas locais ou restaure um backup anterior no
               Modo Demonstração.
@@ -419,7 +419,7 @@ export default function SettingsPage() {
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-bold text-white">Resetar Dados do Modo Demonstração</h3>
+            <h3 className="text-sm font-bold text-slate-100">Resetar Dados do Modo Demonstração</h3>
             <p className="text-xs text-slate-400">
               Restaura as 13 abas locais para o conjunto inicial de escolas, alunos, aulas, agenda,
               atividades extras e competições de exemplo.

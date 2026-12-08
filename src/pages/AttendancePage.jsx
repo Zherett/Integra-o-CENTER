@@ -9,7 +9,7 @@ import {
   UserCheck,
   UserX,
   X,
-} from 'lucide-react';
+} from '../components/icons/GeoIcons';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import EmptyState from '../components/common/EmptyState';
 import TeamBadge from '../components/common/TeamBadge';
@@ -220,7 +220,7 @@ export default function AttendancePage() {
                 setSchoolChoice(e.target.value);
                 setClassChoice('');
               }}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm font-medium text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm font-medium text-slate-100 focus:border-violet-500 focus:outline-none"
             >
               {db.Escolas.map((esc) => (
                 <option key={esc.id_escola} value={esc.id_escola}>
@@ -237,7 +237,7 @@ export default function AttendancePage() {
             <select
               value={selectedClass}
               onChange={(e) => setClassChoice(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm font-medium text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm font-medium text-slate-100 focus:border-violet-500 focus:outline-none"
             >
               {schoolClasses.map((t) => (
                 <option key={t.id_turma_proj} value={t.id_turma_proj}>
@@ -257,7 +257,7 @@ export default function AttendancePage() {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-9 pr-3 text-sm font-medium text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-9 pr-3 text-sm font-medium text-slate-100 focus:border-violet-500 focus:outline-none"
               />
             </div>
           </div>
@@ -271,7 +271,7 @@ export default function AttendancePage() {
               onChange={(e) =>
                 setLessonDrafts((prev) => ({ ...prev, [draftKey]: e.target.value }))
               }
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm font-medium text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm font-medium text-slate-100 focus:border-violet-500 focus:outline-none"
             >
               <option value="">Sem aula vinculada</option>
               {compatibleLessons.map((aula) => (
@@ -361,7 +361,7 @@ export default function AttendancePage() {
                     {idx + 1}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm sm:text-base font-bold text-white leading-snug">
+                    <p className="text-sm sm:text-base font-bold text-slate-100 leading-snug">
                       {aluno.nome_completo}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-2">

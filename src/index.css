@@ -1,38 +1,130 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
+  /* =========================================================================
+   * THEME 1: MIDNIGHT INDIGO (Dark Mode — Default, matches reference top half)
+   * ========================================================================= */
+  :root,
+  html[data-theme="dark"] {
     color-scheme: dark;
+
+    /* Remap Tailwind slate scale to Midnight Indigo tokens */
+    --color-slate-950: #0a0d22;
+    --color-slate-900: #11152e;
+    --color-slate-800: #1c2246;
+    --color-slate-700: #2a3361;
+    --color-slate-600: #424c82;
+    --color-slate-500: #6f7ab0;
+    --color-slate-400: #99a3d1;
+    --color-slate-300: #c6cde8;
+    --color-slate-200: #e0e5f7;
+    --color-slate-100: #f2f4fc;
+
+    --surface-canvas: #0a0d22;
+    --surface-card: #11152e;
+    --surface-card-hover: #151a38;
+    --surface-elevated: #171d3c;
+    --surface-input: #141935;
+    --border-card: #212850;
+    --shadow-card: 0 8px 28px rgba(4, 6, 18, 0.38);
+    --glow-violet: 0 0 24px rgba(124, 58, 237, 0.35);
+    --scrollbar-track: #0d1128;
+    --scrollbar-thumb: #2b3463;
+    --scrollbar-thumb-hover: #424e8a;
+  }
+
+  /* =========================================================================
+   * THEME 2: SOFT LAVENDER / ICE (Light Mode — matches reference bottom half)
+   * ========================================================================= */
+  html[data-theme="light"] {
+    color-scheme: light;
+
+    /* Crisp white surfaces on soft lavender-ice canvas with deep indigo ink */
+    --color-slate-950: #f3f5ff;
+    --color-slate-900: #ffffff;
+    --color-slate-800: #e6eaf8;
+    --color-slate-700: #cfd7f0;
+    --color-slate-600: #9aa5cc;
+    --color-slate-500: #6e7aa3;
+    --color-slate-400: #53608a;
+    --color-slate-300: #354069;
+    --color-slate-200: #22294a;
+    --color-slate-100: #151a38;
+
+    /* Deepen light-accent text shades for high WCAG contrast on white cards */
+    --color-violet-200: #5b21b6;
+    --color-violet-300: #6d28d9;
+    --color-purple-200: #6b21a8;
+    --color-purple-300: #7e22ce;
+    --color-emerald-200: #065f46;
+    --color-emerald-300: #047857;
+    --color-amber-200: #92400e;
+    --color-amber-300: #b45309;
+    --color-red-200: #991b1b;
+    --color-red-300: #b91c1c;
+    --color-cyan-200: #155e75;
+    --color-cyan-300: #0e7490;
+    --color-blue-200: #1e40af;
+    --color-blue-300: #1d4ed8;
+
+    --surface-canvas: #f3f5ff;
+    --surface-card: #ffffff;
+    --surface-card-hover: #f8f9ff;
+    --surface-elevated: #eef1fc;
+    --surface-input: #eef1fc;
+    --border-card: #e3e7f6;
+    --shadow-card: 0 4px 20px rgba(26, 34, 82, 0.06);
+    --glow-violet: 0 6px 20px rgba(124, 58, 237, 0.22);
+    --scrollbar-track: #eef1fc;
+    --scrollbar-thumb: #c5cde8;
+    --scrollbar-thumb-hover: #9ca7cf;
   }
 
   body {
-    background-color: #020617;
-    color: #f1f5f9;
+    background-color: var(--surface-canvas);
+    color: var(--color-slate-100);
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
-  /* Custom dark scrollbars */
+  /* Custom theme-aware scrollbars */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0f172a;
+    background: var(--scrollbar-track);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: var(--scrollbar-thumb);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+    background: var(--scrollbar-thumb-hover);
   }
 }
 
-/* Mobile-friendly tap feedback & safe inputs */
-input[type="date"]::-webkit-calendar-picker-indicator {
+/* Soft elevation for cards in both themes */
+.geo-card {
+  background-color: var(--surface-card);
+  border-color: var(--border-card);
+  box-shadow: var(--shadow-card);
+}
+
+.geo-brand-glow {
+  box-shadow: var(--glow-violet);
+}
+
+/* Date picker icon contrast per theme */
+html:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.85);
+  cursor: pointer;
+}
+
+html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
   cursor: pointer;
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Award, Filter, Medal, MinusCircle, PlusCircle, Search } from 'lucide-react';
+import { Award, Filter, Medal, MinusCircle, PlusCircle, Search } from '../components/icons/GeoIcons';
 import EmptyState from '../components/common/EmptyState';
 import Modal from '../components/common/Modal';
 import TeamBadge from '../components/common/TeamBadge';
@@ -159,7 +159,7 @@ export default function PointsPage() {
       {/* Header action + Filters */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-bold text-white">Ranking Geral e Pontuação Avulsa</h2>
+          <h2 className="text-base font-bold text-slate-100">Ranking Geral e Pontuação Avulsa</h2>
           <p className="text-xs text-slate-400">
             Clique em qualquer aluno para abrir o extrato completo de auditoria
           </p>
@@ -188,7 +188,7 @@ export default function PointsPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar aluno..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -198,7 +198,7 @@ export default function PointsPage() {
               setFilterSchool(e.target.value);
               setFilterClass('');
             }}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
           >
             <option value="">Todas as Escolas</option>
             {db.Escolas.map((esc) => (
@@ -211,7 +211,7 @@ export default function PointsPage() {
           <select
             value={filterClass}
             onChange={(e) => setFilterClass(e.target.value)}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
           >
             <option value="">Todas as Turmas</option>
             {filterClassOptions.map((t) => (
@@ -224,7 +224,7 @@ export default function PointsPage() {
           <select
             value={filterSerie}
             onChange={(e) => setFilterSerie(e.target.value)}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
           >
             <option value="">Todas as Séries</option>
             {SERIES_ORIGEM.map((s) => (
@@ -237,7 +237,7 @@ export default function PointsPage() {
           <select
             value={filterTeam}
             onChange={(e) => setFilterTeam(e.target.value)}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
           >
             <option value="">Todas as Equipes</option>
             {TEAM_NAMES.map((t) => (
@@ -264,7 +264,7 @@ export default function PointsPage() {
                 <span className="text-xs font-extrabold text-slate-400">#{idx + 1} Geral</span>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-white">
+                <p className="text-2xl font-extrabold text-slate-100">
                   {formatPoints(item.pontos)}{' '}
                   <span className="text-xs font-normal text-slate-400">pts</span>
                 </p>
@@ -288,7 +288,7 @@ export default function PointsPage() {
         <div className="border-b border-slate-800 px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Medal className="h-5 w-5 text-violet-400" />
-            <h3 className="text-sm sm:text-base font-bold text-white">
+            <h3 className="text-sm sm:text-base font-bold text-slate-100">
               Ranking Individual de Alunos ({rankedStudents.length})
             </h3>
           </div>
@@ -333,7 +333,7 @@ export default function PointsPage() {
                       {rank}º
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-white">{aluno.nome_completo}</p>
+                      <p className="truncate text-sm font-bold text-slate-100">{aluno.nome_completo}</p>
                       <p className="truncate text-xs text-slate-400">
                         {escolaMap.get(aluno.id_escola)} • {turma?.nome_turma} • Origem:{' '}
                         {aluno.turma_origem}
@@ -376,7 +376,7 @@ export default function PointsPage() {
               className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-bold transition-all ${
                 form.modo === 'Bonificacao'
                   ? 'border-emerald-500 bg-emerald-600/20 text-emerald-300'
-                  : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'
+                  : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-100'
               }`}
             >
               <PlusCircle className="h-4 w-4" />
@@ -388,7 +388,7 @@ export default function PointsPage() {
               className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-bold transition-all ${
                 form.modo === 'Penalidade'
                   ? 'border-red-500 bg-red-600/20 text-red-300'
-                  : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'
+                  : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-100'
               }`}
             >
               <MinusCircle className="h-4 w-4" />
@@ -419,7 +419,7 @@ export default function PointsPage() {
                     id_aluno: firstStudent,
                   }));
                 }}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 {db.Escolas.map((esc) => (
                   <option key={esc.id_escola} value={esc.id_escola}>
@@ -443,7 +443,7 @@ export default function PointsPage() {
                       ?.id_aluno || '';
                   setForm((f) => ({ ...f, id_turma_proj: nextClass, id_aluno: firstStudent }));
                 }}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Selecione...</option>
                 {modalClasses.map((t) => (
@@ -463,7 +463,7 @@ export default function PointsPage() {
               required
               value={form.id_aluno}
               onChange={(e) => setForm((f) => ({ ...f, id_aluno: e.target.value }))}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
             >
               <option value="">Selecione o aluno...</option>
               {modalStudents.map((s) => (
@@ -486,7 +486,7 @@ export default function PointsPage() {
                 required
                 value={form.quantidade}
                 onChange={(e) => setForm((f) => ({ ...f, quantidade: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-bold text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-bold text-slate-100 focus:border-violet-500 focus:outline-none"
               />
             </div>
 
@@ -499,7 +499,7 @@ export default function PointsPage() {
                 required
                 value={form.data}
                 onChange={(e) => setForm((f) => ({ ...f, data: e.target.value }))}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-violet-500 focus:outline-none"
               />
             </div>
           </div>
@@ -518,7 +518,7 @@ export default function PointsPage() {
                   ? 'Ex.: Colaboração exemplar na montagem do kit robótico'
                   : 'Ex.: Descumprimento do combinado de segurança em bancada'
               }
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -533,7 +533,7 @@ export default function PointsPage() {
             <button
               type="submit"
               disabled={saving || !form.id_aluno}
-              className={`rounded-xl px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50 ${
+              className={`rounded-xl px-5 py-2.5 text-sm font-bold text-slate-100 disabled:opacity-50 ${
                 form.modo === 'Bonificacao'
                   ? 'bg-emerald-600 hover:bg-emerald-500'
                   : 'bg-red-600 hover:bg-red-500'

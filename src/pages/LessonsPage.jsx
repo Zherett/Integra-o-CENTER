@@ -6,14 +6,14 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
-  Image as ImageIcon,
+  ImageIcon,
   Pencil,
   Plus,
   Save,
   Sparkles,
   Tag,
   X,
-} from 'lucide-react';
+} from '../components/icons/GeoIcons';
 import EmptyState from '../components/common/EmptyState';
 import Modal from '../components/common/Modal';
 import { useApp } from '../context/useApp';
@@ -29,7 +29,7 @@ function LessonCover({ url, title, className = 'h-44 w-full' }) {
   if (!url || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-violet-950 via-slate-900 to-purple-950 text-violet-300/80 border-b border-slate-800 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-violet-600/20 via-slate-900 to-indigo-600/20 text-violet-300 border-b border-slate-800 ${className}`}
       >
         <Sparkles className="h-9 w-9 mb-2 text-violet-400" />
         <span className="px-4 text-center text-xs font-semibold text-slate-300 line-clamp-1">
@@ -234,7 +234,7 @@ export default function LessonsPage() {
       {/* Top Action Bar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-bold text-white">Blocos de Formação (Aulas)</h2>
+          <h2 className="text-base font-bold text-slate-100">Blocos de Formação (Aulas)</h2>
           <p className="text-xs text-slate-400">
             Ordenadas por sequência curricular • Clique em uma aula para controlar conclusão por
             turma
@@ -332,7 +332,7 @@ export default function LessonsPage() {
                         moveLesson(index, -1);
                       }}
                       aria-label="Subir aula"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-white hover:border-violet-500 disabled:opacity-30"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-100 hover:border-violet-500 disabled:opacity-30"
                     >
                       <ArrowUp className="h-4 w-4" />
                     </button>
@@ -344,7 +344,7 @@ export default function LessonsPage() {
                         moveLesson(index, 1);
                       }}
                       aria-label="Descer aula"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-white hover:border-violet-500 disabled:opacity-30"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-100 hover:border-violet-500 disabled:opacity-30"
                     >
                       <ArrowDown className="h-4 w-4" />
                     </button>
@@ -366,7 +366,7 @@ export default function LessonsPage() {
                       <span className="sm:hidden rounded-md bg-violet-500/20 px-2 py-0.5 text-xs font-extrabold text-violet-300">
                         Aula #{reorderMode ? index + 1 : aula.ordem}
                       </span>
-                      <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-violet-300 transition-colors">
+                      <h3 className="text-sm sm:text-base font-bold text-slate-100 group-hover:text-violet-300 transition-colors">
                         {aula.titulo}
                       </h3>
                     </div>
@@ -479,7 +479,7 @@ export default function LessonsPage() {
             <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-white">
+                  <h4 className="text-sm font-bold text-slate-100">
                     Controle de Conclusão por Escola e Turma
                   </h4>
                   <p className="text-xs text-slate-400">
@@ -496,7 +496,7 @@ export default function LessonsPage() {
                       type="date"
                       value={completionDate}
                       onChange={(e) => setCompletionDate(e.target.value)}
-                      className="w-full sm:w-auto rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-white focus:border-violet-500 focus:outline-none"
+                      className="w-full sm:w-auto rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-100 focus:border-violet-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -506,7 +506,7 @@ export default function LessonsPage() {
                     <select
                       value={viewSchoolId}
                       onChange={(e) => setViewSchoolId(e.target.value)}
-                      className="w-full sm:w-auto rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white focus:border-violet-500 focus:outline-none"
+                      className="w-full sm:w-auto rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-100 focus:border-violet-500 focus:outline-none"
                     >
                       {db.Escolas.map((esc) => (
                         <option key={esc.id_escola} value={esc.id_escola}>
@@ -572,7 +572,7 @@ export default function LessonsPage() {
                               <Check className="h-4 w-4 stroke-[3]" />
                             </span>
                             <div className="min-w-0">
-                              <p className="text-sm font-bold text-white">{turma.nome_turma}</p>
+                              <p className="text-sm font-bold text-slate-100">{turma.nome_turma}</p>
                               <p className="text-xs text-slate-400">
                                 {SEGMENT_MAP[turma.segmento]?.label} • Turno {turma.turno}
                               </p>
@@ -621,7 +621,7 @@ export default function LessonsPage() {
               value={form.titulo}
               onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))}
               placeholder="Ex.: Oficina de Sensores Ultrassônicos"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -636,7 +636,7 @@ export default function LessonsPage() {
                 value={form.imagem_url}
                 onChange={(e) => setForm((f) => ({ ...f, imagem_url: e.target.value }))}
                 placeholder="https://exemplo.com/imagem-da-aula.jpg"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
               />
             </div>
 
@@ -659,7 +659,7 @@ export default function LessonsPage() {
               value={form.descricao}
               onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
               placeholder="Objetivos pedagógicos, materiais necessários e passo a passo da dinâmica..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
@@ -669,7 +669,7 @@ export default function LessonsPage() {
               Público / Segmento *
             </label>
             <div className="flex flex-wrap gap-4">
-              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-white">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-slate-100">
                 <input
                   type="checkbox"
                   checked={form.para_5_ano}
@@ -678,7 +678,7 @@ export default function LessonsPage() {
                 />
                 5º Ano
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-white">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-slate-100">
                 <input
                   type="checkbox"
                   checked={form.para_6_a_9}
@@ -733,7 +733,7 @@ export default function LessonsPage() {
                   }
                 }}
                 placeholder="Adicionar pílula personalizada (Ex.: Robótica Prática)"
-                className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+                className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none"
               />
               <button
                 type="button"
