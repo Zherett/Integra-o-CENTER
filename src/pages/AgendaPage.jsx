@@ -1106,7 +1106,13 @@ export default function AgendaPage() {
             >
               {day.shortLabel}
               {isToday && (
-                <span className="rounded-full bg-violet-400/25 px-1.5 py-0.5 text-[10px] font-extrabold text-violet-100">
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                    selectedDayFilter === day.id
+                      ? 'bg-white/25 text-white'
+                      : 'bg-violet-500/20 text-violet-300'
+                  }`}
+                >
                   Hoje
                 </span>
               )}

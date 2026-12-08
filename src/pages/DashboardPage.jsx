@@ -254,7 +254,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-5">
       {/* Row 1: 6 Horizontal KPI Cards with Vibrant Rounded Geometric Icon Tiles */}
-      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
@@ -283,10 +283,10 @@ export default function DashboardPage() {
         })}
       </section>
 
-      {/* Row 2: Glowing Area Trend Chart (8 cols) + Team Donut Chart (4 cols) */}
+      {/* Row 2: Glowing Area Trend Chart (7 cols) + Team Donut Chart (5 cols) */}
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {/* Left: Smooth Glowing Violet Area Chart */}
-        <div className="geo-card xl:col-span-8 rounded-2xl border p-5 flex flex-col">
+        <div className="geo-card xl:col-span-7 rounded-2xl border p-5 flex flex-col">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -345,7 +345,14 @@ export default function DashboardPage() {
                     tick={{ fill: chartTickColor, fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
-                    domain={trendMetric === 'attendance' ? [0, 100] : ['auto', 'auto']}
+                    domain={
+                      trendMetric === 'attendance'
+                        ? [0, 100]
+                        : [
+                            activeTrendData.some((d) => d.value < 0) ? 'auto' : 0,
+                            'auto',
+                          ]
+                    }
                   />
                   <Tooltip
                     contentStyle={tooltipStyle}
@@ -381,7 +388,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Right: Donut Chart for 4 Official Teams + Side Legend */}
-        <div className="geo-card xl:col-span-4 rounded-2xl border p-5 flex flex-col justify-between">
+        <div className="geo-card xl:col-span-5 rounded-2xl border p-5 flex flex-col justify-between">
           <div className="mb-2 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-extrabold text-slate-100">Equipes do Projeto</h2>
@@ -396,8 +403,8 @@ export default function DashboardPage() {
             </button>
           </div>
 
-          <div className="flex flex-col sm:flex-row xl:flex-row items-center gap-4 my-auto py-2">
-            <div className="relative h-44 w-44 shrink-0">
+          <div className="flex flex-col sm:flex-row items-center gap-4 my-auto py-2">
+            <div className="relative h-40 w-40 shrink-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Tooltip
@@ -414,8 +421,8 @@ export default function DashboardPage() {
                     nameKey="equipe"
                     cx="50%"
                     cy="50%"
-                    innerRadius={52}
-                    outerRadius={76}
+                    innerRadius={48}
+                    outerRadius={70}
                     paddingAngle={totalTeamPoints > 0 ? 3 : 0}
                     stroke="none"
                   >
@@ -438,7 +445,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="w-full space-y-2.5">
+            <div className="min-w-0 flex-1 w-full space-y-2">
               {teamScores.map((item, idx) => (
                 <div
                   key={item.equipe}
