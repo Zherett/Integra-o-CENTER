@@ -86,10 +86,6 @@ export default function ReportsPage() {
     [db.Atividades_Extras]
   );
 
-  const displayedExtraActivities = showAllExtras
-    ? allExtraActivitiesSorted
-    : compiledReport.extraActivities;
-
   const compiledReport = useMemo(
     () =>
       compileActivityReport(db, {
@@ -99,6 +95,10 @@ export default function ReportsPage() {
       }),
     [db, activePeriod, activitySchoolFilter]
   );
+
+  const displayedExtraActivities = showAllExtras
+    ? allExtraActivitiesSorted
+    : compiledReport.extraActivities;
 
   const selectedSchoolLabel = useMemo(() => {
     if (!activitySchoolFilter) return 'Todas as Escolas';
